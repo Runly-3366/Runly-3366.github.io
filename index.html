@@ -8,292 +8,25 @@
 <meta name="description" content="Runlang Tao is a mechanical engineering student at the University of Toronto. Projects in robotics, mechanism design, simulation and machining.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Runlang Tao | Mechanical engineering portfolio">
-<meta property="og:description" content="Mechanical engineering student at the University of Toronto. Projects in robotics, mechanism design, simulation and machining.">
+<meta property="og:description" content="Runlang Tao is a mechanical engineering student at the University of Toronto. Projects in robotics, mechanism design, simulation and machining.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M14.5 6.1L14.9 2.6A13.4 13.4 0 0 1 17.1 2.6L17.5 6.1A10 10 0 0 1 20.6 7.1L23 4.6A13.4 13.4 0 0 1 24.7 5.8L23 8.9A10 10 0 0 1 24.9 11.5L28.4 10.9A13.4 13.4 0 0 1 29 12.9L25.9 14.4A10 10 0 0 1 25.9 17.6L29 19.1A13.4 13.4 0 0 1 28.4 21.1L24.9 20.5A10 10 0 0 1 23 23.1L24.7 26.2A13.4 13.4 0 0 1 23 27.4L20.6 24.9A10 10 0 0 1 17.5 25.9L17.1 29.4A13.4 13.4 0 0 1 14.9 29.4L14.5 25.9A10 10 0 0 1 11.4 24.9L9 27.4A13.4 13.4 0 0 1 7.3 26.2L9 23.1A10 10 0 0 1 7.1 20.5L3.6 21.1A13.4 13.4 0 0 1 3 19.1L6.1 17.6A10 10 0 0 1 6.1 14.4L3 12.9A13.4 13.4 0 0 1 3.6 10.9L7.1 11.5A10 10 0 0 1 9 8.9L7.3 5.8A13.4 13.4 0 0 1 9 4.6L11.4 7.1A10 10 0 0 1 14.5 6.1ZM17 12.9A3.3 3.3 0 1 1 15 12.9V11.1H17Z' fill='none' stroke='%231B3A6B' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
-
 <!--
   HOW TO EDIT THIS PAGE
-
-  Text      Change the words between the tags. Leave the tags themselves
-            (<p>, <li>, <h3> and so on) alone.
-
-  Photos    Photos live in the "images" folder next to this file, with the file names
-            written in each <figure class="photos"> block below, for example
-            images/end-effector-1.jpg. A photo appears as soon as its file exists.
-            A photo that is missing is skipped, so nothing looks broken. To swap a
-            photo, replace the file and update its alt="..." text, which describes the
-            picture for screen readers and search engines. Several photos in one figure
-            show as a row of tiles; add class="photos stack" to show wide diagrams one
-            above the other instead.
-
-  Header    The photo behind your name is images/header-canadarm2.jpg (NASA photo,
-            public domain). Replace that file to change it, and update the credit
-            line in the <header> block.
-
-  Cursor    The pointer is a parallel-jaw robot gripper whose jaws slide shut while
-            the mouse button is held. The "cursor" rules in the CURSOR section of the
-            <style> block control it. Delete that section to go back to the normal arrow.
-
-  Projects  To add one, copy a whole <article class="entry"> ... </article> block
-            and change its contents. To remove one, delete its block.
-
-  Colours   The short list under ":root" just below.
+  Text      Change the words between the tags; leave the tags themselves alone.
+  Photos    Live in the "images" folder. A photo appears as soon as its file exists and a
+            missing one is skipped. Update its alt="..." text when you swap it.
+            class="photos stack" shows wide diagrams one above the other.
+  Entries   Copy a whole <article class="entry"> ... </article> block to add one, and add a
+            matching link to the "On this page" list. Delete both to remove one.
+  Look      Colours, layout and effects are in assets/site.css; the moving parts in assets/site.js.
 -->
-
-<style>
-  :root {
-    color-scheme: light;
-    --space:  #070B16;  /* header and footer background: deep space */
-    --paper:  #F3F5F8;  /* page background: cool lunar white */
-    --ink:    #121A2C;  /* body text, cursor outline */
-    --blue:   #1B3A6B;  /* headings, lines, links: orbit navy */
-    --muted:  #556072;  /* dates and small labels */
-    --rule:   #CBD3DF;  /* light divider lines */
-    --wash:   #E5EAF1;  /* behind photos */
-    --orange: #C2410C;  /* link hover, cursor over links: the safety orange on space hardware */
-    --star:   #E8EDF5;  /* text on the dark header and footer */
-    --dim:    #AEB8CB;  /* quieter text on the dark header and footer */
-    --glow:   #FF9F68;  /* link hover on the dark header and footer */
-    --display: Bahnschrift, "DIN Alternate", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --body: Bahnschrift, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-
-  html {
-    font-size: 106.25%;
-    -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 1.5rem;
-  }
-
-  /* ---------- CURSOR ----------
-     A parallel-jaw robot gripper (like the rack-and-pinion RSX end effector). The jaws slide shut
-     while the mouse button is held, and the housing turns orange over anything clickable, the way
-     an arrow turns into a hand. Hotspot is between the fingertips. Delete this section to go back
-     to the normal arrow. */
-  html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23121A2C' stroke-width='1.5' stroke-linejoin='round' fill='%23fff'%3E%3Cpath d='M17.1 21.7 32.1 28.7 29.9 33.3 14.9 26.3z'/%3E%3Ccircle cx='16' cy='24' r='3'/%3E%3Cpath d='M12.5 17.5h7v4h-7z'/%3E%3Cpath d='M6 12V2h6v3H9v7z M26 12V2h-6v3h3v7z'/%3E%3Crect x='5' y='11.5' width='22' height='6' rx='1' fill='%23fff'/%3E%3C/g%3E%3Ccircle cx='16' cy='24' r='1' fill='%23121A2C'/%3E%3Cpath d='M7.5 14.5h17' stroke='%23121A2C' stroke-width='1' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") 16 3, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADoUlEQVR4AeyXW0gUYRTHz4w+pQ+mheaq1UuorZeyrUyjNQUjsH3JqKi8RIEaphYGYbaYQUXpi9Sbl5eMjMJKCgrcB29kkLm7sj2Em+7FBd2UQCR2Z/rO6IQ7l92dbaOXhvnvN/N955zvt2e+OTNDwz/eJAHiVBnlG7eoB6UUm6i+Kcccip8kAMOwZRQF2vwDGh9tTUnUsixoQWYLxU8SAOPn5Wrg5bNOHyUnqXDIr5T6yQLws/Q+7Ydjxys5DY+O892y7azNztmiz722R7J2/EBQADjx0Mi4gaTfQNNUD+8sbHHs24zDgLbDox+spBWaiM4DAqAHTvzdaSpALdiN3dgnJRxDGxTLUlYpG2FfUABCp3Ce/weQzAAFEL209ANwEWFLUh4Tk6DWKhH6oC8fA2OSPtEuAohVZTQABXtMUxbQlVYCthQF2TQNg0qEPujLx8CYXGwBggiAZdgSLCZkRUM4hTExtmB+EAEIDf72uV+A5pb7EA75+xN+AVqar0I4FBIArt5wSg5ClAGKpl4Nk4cOrt5wCmNibCGICMBtN7YxFLOLYaBAJC9bz7IAp07ooFXf6KPamvOAYwyxEflhLBITYwcEQINF+9TE4pzJIBRQ1AS5v+FkqQ6qLpz1UaE2jwwTb2Ij9OPOSUwyKtpFGRBZSHTM2hxclVy/RkbGPkpYBu4KCeBSfRNXJdevkbsPHq7N5gnqMbxmrKwQYSrJhW7Fa32ZXPP+vk5A4TH2RdD0Mk1HlsUkpG7jJwjUKs8ADTmZGane5ut1oL/dxgmPs7PSIT5+0wYyoT4qKnosNnFnVzAgygHIDHJ7etoO+DT2FmqrK+MBqHKSjelVELXsm7RyAAbeGU2WiCd9/fB+oJcTHn+enALtwVxISVZBY0MVB3LtSjUABwKDBGQaH+cg2BQDuJ3mdqDYNzV1TaAtLuWEx0WH86Hq4rnf4YUgqsSEJJo80uNUamsc+fDhDRUDoKPbbj6Ki9FotkyazJYVIMXJ8uUrI/UazoO8ft4T2dHeCvs0u1Usy3ZtTs6cwa+skAA4CKf5httuyvJ6PWmkxFY4nK4hvBUzNUUeORCsoAMvVkH2781JJnH0IQMQZ25fnLNYF8ir+rxt8hCWYJt9FUSdU/gTQWZm7Zzd+h8E6Wi/xXX9MQAXZe0H6wR+EzCMZ7tzzvUYM3JEd2ZFCgT70C2sABgQhVlxO8wVCOJyzd9BkOKS08tYQbF8ow1+8gGw3b8AAAD///NllFEAAAAGSURBVAMAZyyodv58+bgAAAAASUVORK5CYII=") 16 3, auto; }
-  html:active { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23121A2C' stroke-width='1.5' stroke-linejoin='round' fill='%23fff'%3E%3Cpath d='M17.1 21.7 32.1 28.7 29.9 33.3 14.9 26.3z'/%3E%3Ccircle cx='16' cy='24' r='3'/%3E%3Cpath d='M12.5 17.5h7v4h-7z'/%3E%3Cpath d='M10 12V2h6v3h-3v7z M22 12V2h-6v3h3v7z'/%3E%3Crect x='5' y='11.5' width='22' height='6' rx='1' fill='%23fff'/%3E%3C/g%3E%3Ccircle cx='16' cy='24' r='1' fill='%23121A2C'/%3E%3Cpath d='M7.5 14.5h17' stroke='%23121A2C' stroke-width='1' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") 16 3, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADmUlEQVR4AeyXXUgUURTHz4w+ZQ+mhbbrWr2E2vpRspVptKZgBLYvGRWVH1GghqmFQZgtZlBR+iL1pvaSkVFYSUGB++AXGWjurmwP4aY7uy7opgQisTvTPbNuzM64ObNt9dIw/5177zn3nN/euXOGoeEfH7IA4tXpZRs2a/uVCOfI+W+yAFiWK6Uo0Oft0wVpS7JKH2oc50QMAAPl5ujgxdOOIGmS1BBqHOfIkawVEAbqftILR45W8BocHoUZB8O3cQxtQl857bAAMPHA0KiJ48D0Zdppwvbg8Hv7XwHAf4WJv7os+UJxHGVHm1IpXgGlCdby/w+w6grEqtOyYhO1+oDIMsYuLn4DstkAr9gP2AJXHENbSB8Sk/hITglAnDq9nuboMZqG/oBIscmyTNrAUFIBeMV+wBa44hjaQvqQmBhbTCAB4FiuGIvLPGOGSApjYuw1AcQOf7ovWQFhwqbmuxAJCWOK278EaG66DJGQOKmwHxIAd3MkJUwqbEsAKJp6OUheMribIymMibGFybEtAfAw5laWYneyLORL5OPqOA7gxDEDtBgbglRTfRbQxhIfyTyMRWJibEwqlAQAjQvM5PjCrMUkFlDUOHne4XiJASrPnQ5SgT6XmMls4iOex/dJTGKVnKsCSLxEAzMOJ18VhXtkaOSDyEteNyyAC3WNfFUU7pHb9+6vZPQqei0rAsClJDe6Be/1RXLPe3s6AIVtHIui6SWaji6NTUzZukKz5kURAB+NhuyM9BRf09VaMN5s5YXtrMw0SEjYuI74GGNi1o/EqXZ0ygFRDkAyhDrTUrfD2MgbqKmqSACgyshqTPlBtHoIcSgHYOGt2WKLetzTC+/6unlh++PEJOj350CyRg0N9ZU8yJVLVSQtRUCgn4BM4asbRIdiAI/L2gYU97q6thH0RSW8sF14MA8qz5/5GV4MolYlJtHkFR+v1trjyYdOwFExAE70MNbDuBnNVtuExWpbBlKcbJ8+s3daH6A5SAGQV88eRre3tcAe3S41x3GdmzQZ03Eq7fWwADADWYlrHsaS6fN5U0mJLXe63AP4KGboCr2hQLCC9j33g+zdna0hcYxhA5DJ/Lkwa7PPM+auOcfEASzBDsYPos0u+I4g0zMM7yf8QZD2thv80G8D8FFWfrBO4LcCy3q3uWbdj3BFDhlOLa8GgmM4LaIAGBCFq+JxWssRxO2eu4UgRcUnl7CCYvlGH/9XFNf1AwAA//9gm2AJAAAABklEQVQDAFYinHYHX7iBAAAAAElFTkSuQmCC") 16 3, auto; }
-  a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23121A2C' stroke-width='1.5' stroke-linejoin='round' fill='%23fff'%3E%3Cpath d='M17.1 21.7 32.1 28.7 29.9 33.3 14.9 26.3z'/%3E%3Ccircle cx='16' cy='24' r='3'/%3E%3Cpath d='M12.5 17.5h7v4h-7z'/%3E%3Cpath d='M6 12V2h6v3H9v7z M26 12V2h-6v3h3v7z'/%3E%3Crect x='5' y='11.5' width='22' height='6' rx='1' fill='%23C2410C'/%3E%3C/g%3E%3Ccircle cx='16' cy='24' r='1' fill='%23121A2C'/%3E%3Cpath d='M7.5 14.5h17' stroke='%23fff' stroke-width='1' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") 16 3, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADpklEQVR4AeyXW0gUYRTHz4w+WPpgWmiuWr6U2nopszKN1hSMwHzJqKi8RJEapgYGpSWkUEH6ItWTl5eMjMpKCgr0wRsZZO6ubA/h5t5c0E0JTGJ3pu+MTrRz2d3ZNnppmP9+M+c753y/PbN7ZoaGf7xJAkSqUkrXbVQPSCkiRn1djtmfOEkAhmFLKAo0OXsz3bQpPkbDsqABmc2fOEkAzJ+dlQnPH3e4KS5WhVMepTROFoBfpedRHxw+Us5peHScN8uOJrOF88WY2633ZP34CZ8AcOGhkfFBUv5Bmqa6+WDhiHNfZqyD6Ds8+s5IRqGL6NwrAEbgwl9tulzUvEXbhTYp4Rz6oFiWMkr5CG0+AQiDAnn+H0CyAhRA2OLiN8AfEY6k5OHh0WqNEmEMxvI5MCexiXYRQIQqpQ4o2KmbMkBRcTngSFGQTtMwoEQYg7F8DszJ5RYgiABYhi1Ur1mGZ1uNARXmxNyC9UEEIHT42+ceARLOt0Ag5OlLeASYvn8VAiG/ALRLIRBIyUGIKkDR1Avd9xBoNEUHVJgTcwtBRAAOi7aVoZjtDAO5IrnYWpYFOH60CJqb6t1UXXUGcI4hPqI4zEVyYm6vAOiwYJmaWJjVDQoFFDVB/t9wrLgIKs6eclOeJptMk2jiI4zjzklOMivaRRUQeUgYTGYr1yWxy/EaGXsv4end5BfAhdoGrktil+N1687d1dWcPt2GV52VNSIsJbnQzXitL5Jr3tfbASg8RlsQTS/RdHBJeHTiZn4Bb6PyCtCQkZqS6Lp2pQaaWlo54XF6WjJERa1fSxZsCg0NG4uI2dbpC4hyALKC3J6ctAU+jL2G6sryKACqlFRjegVELfskrRyAgTdanSHoYW8fvO3v4YTHHyenQLMvC+LjVFBfV8GBXL5UCcCBwAABmcbbOQg2xQAOm74NKPZVVU0DaAqKOeFx/oEcqDh3+ld6IYgqJjqWJrf0SJXaGElefHhHxQAY6LDoD+GPUas3TOr0hmUgzcnw6TMj9RjOg7x80h3c3tYMuzN3qFiW7dwQlzqDb1l+AXAQNn2jw6JLc7mcSaTFlllt9iH8K6Zm5jvlQLCD9j9dAdmzKyOO5GnyG4AEc/vCrME4Tx7V58yT+7EFmy0rIOqMvB8IMmOycH6/fyBIe9sNzvTHAFyW1Q/sE/hOwDDOBNus/QFW5GDRyWUpELRhWEABMCEKq+Kw6ssQxG6fu4kgBYUnlrCDYutGH3zlA2C7fgIAAP//ptndAQAAAAZJREFUAwBaeJR25HsmVwAAAABJRU5ErkJggg==") 16 3, pointer; }
-  a:active, button:active { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23121A2C' stroke-width='1.5' stroke-linejoin='round' fill='%23fff'%3E%3Cpath d='M17.1 21.7 32.1 28.7 29.9 33.3 14.9 26.3z'/%3E%3Ccircle cx='16' cy='24' r='3'/%3E%3Cpath d='M12.5 17.5h7v4h-7z'/%3E%3Cpath d='M10 12V2h6v3h-3v7z M22 12V2h-6v3h3v7z'/%3E%3Crect x='5' y='11.5' width='22' height='6' rx='1' fill='%23C2410C'/%3E%3C/g%3E%3Ccircle cx='16' cy='24' r='1' fill='%23121A2C'/%3E%3Cpath d='M7.5 14.5h17' stroke='%23fff' stroke-width='1' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") 16 3, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADn0lEQVR4AeyXXUgUURTHz4w+WPZgWmiuWr6U2vpRspVptKZgBLYvGRWVH1GkhqmBQWktpFBB+iLVk9pLRkZlJQUF7oNfZKC5u7I9hJv75YJtSmASuzPdM+vE7IybO9tWLw3z37n3nnPP+e2Z3TMMDf/4CAggRpFetnaDsl+OcE8g3y0gAIZhSykK1Hm7VT7amBSv9reOe0IGgIFyc1Tw7FGHjxITFOBvHfcEooAqIAzU/bAXDh6q4DQ4PAoWq40b4xrahL6BjIMCwMQDQ6M6lgXdp2m7DseDw2/NfwUAvxUm/uIw5AvFspQZbXIluwJyE6zk/x9g2QpEKdKyouKUal6kjFHz81+B/NgArzjnbfwV19Dm14fEJD6SUwIQrUivp1l6jKahnxdpNlmGSRNoSioArzjnbfwV19Dm14fExNhiAgkAy7DFylWL8HSLOaTCmBh7RQCxw5+eSyogTJh8tgVCIWFM8fiXAFN3L0MoJE4qnPsF0C9EQCglTCocSwAomnpu+BYBTZa4kApjYmxhchxLAFw2fStDMdsYBvIl8rB1LAtw9LAGmrUNPqqpPgVoY4iPZB/GIjExNiYVSgKAxjnb5PjcjEEnFlDUOPm/w5ESDVSePuGjAnUuMZPdxEe8j5uTmMQqOZcFkHiJFixWO9cVsevxGhp5J/IKbBoUwLm6Rq4rYtfjdePW7aWMblmPZVkAWEpyo5vxXp8n97y3pwNQOMa1MJpeoOnw0qi4lE1LNCteZAFw0WjIzkhP8Vy5VAvallZOOM7KTIPY2HWriY82MnLNSHT81s5AQOQDkAz+zrTUzTA28gpqqipiAagyUo0pL4hSDX4O+QAMvNYbTGEPenrhTV83Jxy/n5gE9Z4cSEpUQEN9JQdy8UIVSUsREOgnIFP46AbRIRvA5TC2AcW+rK5tBHVRCSccF+7Lg8ozJ3+GF4Mo4uMSaPKIj1EozTHkRYd3lA2AG1024wH8MeqNpgmD0bQIpDmZPnxkbrbeQbOPeJAXj++Ft7c1w07VdgXLsp3rEzOmo+OVV4MCwAykEk0umyHT43GnkhZbbnc4B/CvmKEqdPsDwQ7a98QLsmtHdiKJow0agGzmzrkZk/mzTd81a53Yiy3YavOCKLMLviPItMXG+Qk/EKS97Rq39NsAXJSlD+wT+K7AMO5kx4zzPlZkv+b44nIguIbbQgqAAVFYFZfdWI4gTufsdQQpKj62gB0UWzf6eN+i2K4fAAAA//9XInpfAAAABklEQVQDAEluiHZYC1y5AAAAAElFTkSuQmCC") 16 3, pointer; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-  }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
-    line-height: 1.55;
-  }
-
-  ::selection { background: #FFE566; color: var(--ink); }
-
-  a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-  a:hover { color: var(--orange); }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-
-  .wrap { max-width: 62rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
-
-  .skip { position: absolute; left: -999rem; }
-  .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 0.75rem; z-index: 30; }
-
-  /* ---------- Header: name over the Canadarm2 photo ----------
-     The photo sits on the right and fades into the dark background on the left,
-     so the name and intro always sit on dark space and stay easy to read. */
-  .hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-height: clamp(30rem, 72vh, 42rem);
-    background: var(--space);
-    color: var(--star);
-  }
-  .hero > .wrap { width: 100%; }
-  .hero-photo {
-    position: absolute;
-    z-index: -2;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: auto;
-    min-width: 62%;
-    max-width: none;
-    object-fit: cover;
-    object-position: right center;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
-            mask-image: linear-gradient(90deg, transparent, #000 40%);
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(90deg, rgba(7, 11, 22, 0.9) 0%, rgba(7, 11, 22, 0.55) 45%, rgba(7, 11, 22, 0) 75%),
-      linear-gradient(0deg, rgba(7, 11, 22, 0.75) 0%, rgba(7, 11, 22, 0) 50%);
-  }
-  .credit { position: absolute; right: 0.9rem; bottom: 0.6rem; margin: 0; font-size: 0.72rem; color: var(--dim); }
-
-  /* ---------- Top bar ---------- */
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
-  .mark { display: block; flex: none; width: 2rem; height: 2rem; color: var(--star); }
-  .mark:hover { color: var(--glow); }
-  .mark svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-  .top nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.5rem; }
-  .top nav a { color: var(--star); font-weight: 600; text-decoration: none; }
-  .top nav a:hover { color: var(--glow); text-decoration: underline; }
-  .hero :focus-visible { outline-color: var(--glow); }
-
-  /* ---------- Name ---------- */
-  .intro { margin-top: auto; padding-block: 3rem clamp(3rem, 7vw, 4.75rem); }
-  h1 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(3rem, 11vw, 6.25rem);
-    line-height: 0.95;
-    letter-spacing: -0.015em;
-    color: #fff;
-    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
-  }
-  .lead { max-width: 33rem; margin: 1.25rem 0 0; font-size: clamp(1.2rem, 2.6vw, 1.45rem); line-height: 1.35; text-wrap: balance; color: var(--star); }
-
-  /* ---------- Sections: label on the left, content on the right ---------- */
-  .band {
-    display: grid;
-    grid-template-columns: 10.5rem minmax(0, 40rem);
-    column-gap: 3rem;
-    padding-block: 2.75rem;
-    border-top: 1px solid var(--blue);
-  }
-  .band > h2 {
-    position: sticky;
-    top: 1.5rem;
-    align-self: start;
-    margin: 0;
-    font-family: var(--display);
-    font-size: 1.35rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--blue);
-  }
-  main > .band:first-child { border-top: 0; padding-top: 3.25rem; }
-  .band-body > :first-child { margin-top: 0; }
-  .band-body > p { margin: 0.9rem 0 0; }
-
-  /* ---------- Fact table ---------- */
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-    gap: 1px;
-    margin: 1.75rem 0 0;
-    background: var(--blue);
-    border: 1px solid var(--blue);
-  }
-  .facts > div { background: var(--paper); padding: 0.7rem 0.9rem 0.8rem; }
-  .facts dt { font-size: 0.82rem; font-weight: 600; color: var(--blue); }
-  .facts dd { margin: 0.15rem 0 0; overflow-wrap: anywhere; }
-
-  /* ---------- One job or project ---------- */
-  .entry + .entry { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
-  .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.15rem 1.5rem; }
-  .entry h3 { margin: 0; font-family: var(--display); font-size: 1.3rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
-  .meta { margin: 0; font-size: 0.92rem; color: var(--muted); }
-  .role { margin: 0.15rem 0 0; font-weight: 600; }
-  .entry > p { margin: 0.75rem 0 0; }
-  .entry > p.role { margin-top: 0.15rem; }
-  .entry ul { margin: 0.75rem 0 0; padding-left: 1.15rem; }
-  .entry li { margin-top: 0.4rem; }
-  .entry li::marker { color: var(--blue); }
-
-  .specs { margin: 1.1rem 0 0; border-top: 1px solid var(--rule); font-size: 0.94rem; }
-  .specs > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.45rem; border-bottom: 1px solid var(--rule); }
-  .specs > div:last-child { border-bottom: 0; }
-  .specs dt { color: var(--muted); }
-  .specs dd { margin: 0; }
-
-  /* ---------- Photos (hidden until a photo file actually loads) ---------- */
-  .photos { display: none; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; align-items: start; margin: 1.1rem 0 0; }
-  .photos.has-photo { display: grid; }
-  .photos img { display: none; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--wash); border: 1px solid var(--rule); }
-  .photos img.ok { display: block; }
-  .photos[data-count="1"] img { aspect-ratio: auto; max-height: 30rem; }
-  .photos a { display: block; }
-  .photos figcaption { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
-  /* class="photos stack": wide images (diagrams, graphs) one above the other at full width. */
-  .photos.stack { grid-template-columns: minmax(0, 1fr); }
-  .photos.stack img { aspect-ratio: auto; }
-
-  /* ---------- Footer ---------- */
-  .site-foot { margin-top: 2rem; background: var(--space); color: var(--dim); }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.75rem 2.25rem; font-size: 0.9rem; }
-  .foot p { margin: 0; }
-  .foot a { color: var(--star); }
-  .foot a:hover { color: var(--glow); }
-
-  /* ---------- Small screens ---------- */
-  @media (max-width: 46rem) {
-    .band { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; padding-block: 2.25rem; }
-    .band > h2 { position: static; }
-    /* On a phone the photo sits behind the text, so darken it evenly. */
-    .hero::before { background: linear-gradient(0deg, rgba(7, 11, 22, 0.88) 0%, rgba(7, 11, 22, 0.45) 60%, rgba(7, 11, 22, 0.55) 100%); }
-  }
-  @media (max-width: 30rem) {
-    .specs > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  }
-
-  /* ---------- Printing or saving as PDF ---------- */
-  @media print {
-    html { font-size: 11pt; }
-    body { background: #fff; }
-    .top nav, .skip, .hero-photo, .hero::before, .credit { display: none !important; }
-    .hero { min-height: 0; background: #fff; color: var(--ink); }
-    .hero h1 { color: var(--blue); text-shadow: none; }
-    .hero .lead, .mark { color: var(--ink); }
-    .site-foot { background: #fff; color: var(--muted); }
-    .band > h2 { position: static; }
-    .entry { break-inside: avoid; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" data-page="home"></script>
 <noscript><style>.photos { display: grid; } .photos img { display: block; }</style></noscript>
-
-<script>
-  // Photos: show a photo once its file loads, and quietly skip any file that is missing.
-  // Clicking a photo opens the full-size file in a new tab.
-  function isPhoto(el) {
-    return el && el.tagName === 'IMG' && el.parentNode && el.parentNode.classList.contains('photos');
-  }
-  function countPhotos(fig) { fig.setAttribute('data-count', fig.querySelectorAll('img').length); }
-  document.addEventListener('load', function (e) {
-    var img = e.target;
-    if (!isPhoto(img)) return;
-    var fig = img.parentNode, link = document.createElement('a');
-    link.href = img.currentSrc || img.src;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    fig.insertBefore(link, img);
-    link.appendChild(img);
-    img.classList.add('ok');
-    fig.classList.add('has-photo');
-    countPhotos(fig);
-  }, true);
-  document.addEventListener('error', function (e) {
-    var img = e.target;
-    if (!isPhoto(img)) return;
-    var fig = img.parentNode;
-    img.remove();
-    countPhotos(fig);
-  }, true);
-</script>
 </head>
 
-<body id="top">
+<body>
 
-<!-- The gear drawing, used by the top-left mark. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="gear" viewBox="0 0 32 32">
     <path d="M14.5 6.1L14.9 2.6A13.4 13.4 0 0 1 17.1 2.6L17.5 6.1A10 10 0 0 1 20.6 7.1L23 4.6A13.4 13.4 0 0 1 24.7 5.8L23 8.9A10 10 0 0 1 24.9 11.5L28.4 10.9A13.4 13.4 0 0 1 29 12.9L25.9 14.4A10 10 0 0 1 25.9 17.6L29 19.1A13.4 13.4 0 0 1 28.4 21.1L24.9 20.5A10 10 0 0 1 23 23.1L24.7 26.2A13.4 13.4 0 0 1 23 27.4L20.6 24.9A10 10 0 0 1 17.5 25.9L17.1 29.4A13.4 13.4 0 0 1 14.9 29.4L14.5 25.9A10 10 0 0 1 11.4 24.9L9 27.4A13.4 13.4 0 0 1 7.3 26.2L9 23.1A10 10 0 0 1 7.1 20.5L3.6 21.1A13.4 13.4 0 0 1 3 19.1L6.1 17.6A10 10 0 0 1 6.1 14.4L3 12.9A13.4 13.4 0 0 1 3.6 10.9L7.1 11.5A10 10 0 0 1 9 8.9L7.3 5.8A13.4 13.4 0 0 1 9 4.6L11.4 7.1A10 10 0 0 1 14.5 6.1Z"/>
@@ -302,384 +35,225 @@
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
-<!-- ==================== HEADER: name over the photo ==================== -->
-<header class="hero">
-  <!-- Header photo. To change it, replace images/header-canadarm2.jpg (a wide, dark photo works best)
-       and update the credit line below. -->
-  <img class="hero-photo" src="images/header-canadarm2.jpg" alt="" width="1920" height="1280" fetchpriority="high">
-
-  <div class="wrap top">
-    <a class="mark" href="#top" aria-label="Back to top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#gear"/></svg>
-    </a>
-    <nav aria-label="Sections">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#gear"/></svg>Runlang Tao</a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="certifications.html">Certifications</a>
     </nav>
+    <button class="fx-toggle" type="button" aria-pressed="true" aria-label="Motion effects" title="Turn motion effects on or off"><span class="word">Effects</span><span class="knob" aria-hidden="true"></span><span class="state" aria-hidden="true">on</span></button>
   </div>
-
-  <div class="wrap intro">
-    <h1>Runlang Tao</h1>
-    <p class="lead">Mechanical engineering student at the University of Toronto. I design mechanisms, check them with analysis, then build and test them.</p>
-  </div>
-
-  <p class="credit">Canadarm2 and Dextre at orbital sunrise. Photo: NASA</p>
 </header>
 
-<main id="main" class="wrap">
+<header class="hero">
+  <img class="hero-photo" src="images/header-canadarm2.jpg" alt="" width="1920" height="1280" fetchpriority="high">
+  <div class="wrap intro">
+    <p class="eyebrow fade-late">Mechanical engineering &middot; University of Toronto</p>
+    <h1 class="split">Runlang Tao</h1>
+    <p class="lead fade-late">I design mechanisms, check them with analysis, then build and test them. Headed for robotics, and space robotics most of all.</p>
+    <div class="hero-links fade-late">
+      <a class="btn solid" href="projects.html">See my projects <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <p class="credit">Canadarm2 and Dextre at orbital sunrise. Photo: NASA</p>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</header>
 
-  <!-- ==================== ABOUT ==================== -->
-  <section class="band" id="about" aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <div class="band-body">
-      <p>I'm a Mechanical Engineering student at U&nbsp;of&nbsp;T, taking a gap year to work as a mechanical engineering intern at Human Computer Lab before I return for third year in September 2027. So far I've redesigned the gripper on U&nbsp;of&nbsp;T's competition Mars rover with RSX, run multiphysics simulations in Ansys as an undergraduate researcher, 3D printed and spin-tested a gearbox, and machined a pneumatic engine by hand.</p>
-      <p>I want to work in robotics, and space robotics most of all.</p>
+<main id="main">
+  <div class="wrap">
 
-      <dl class="facts">
-        <div>
-          <dt>Program</dt>
-          <dd>Mechanical Engineering, University of Toronto. Gap year 2026–27, back for third year in September 2027</dd>
-        </div>
-        <div>
-          <dt>Currently</dt>
-          <dd>Mechanical engineering intern at Human Computer Lab</dd>
-        </div>
-        <div>
-          <dt>Looking for</dt>
-          <dd>An 8-month internship, January to August 2027</dd>
-        </div>
-        <div>
-          <dt>Contact</dt>
-          <dd><a href="mailto:runlangryt@gmail.com">runlangryt@gmail.com</a><br>
-              <a href="https://www.linkedin.com/in/runlang-tao" target="_blank" rel="noopener">LinkedIn</a></dd>
-          <!-- To add a résumé: save it as resume.pdf next to this file, then add this line above:
-               <br><a href="resume.pdf">Résumé (PDF)</a> -->
-        </div>
-      </dl>
+    <section class="band" id="about" aria-labelledby="about-h">
+      <div class="label"><span class="num">01</span><h2 id="about-h">About</h2></div>
+      <div class="band-body">
+        <p>I'm a Mechanical Engineering student at U&nbsp;of&nbsp;T, taking a gap year to work as a mechanical engineering intern at Human Computer Lab before I return for third year in September 2027. So far I've redesigned the gripper on U&nbsp;of&nbsp;T's competition Mars rover with RSX, run multiphysics simulations in Ansys as an undergraduate researcher, 3D printed and spin-tested a gearbox, and machined a pneumatic engine by hand.</p>
+        <p>I want to work in robotics, and space robotics most of all.</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Program</dt>
+            <dd>Mechanical Engineering, University of Toronto. Gap year 2026–27, back for third year in September 2027</dd>
+          </div>
+          <div>
+            <dt>Currently</dt>
+            <dd>Mechanical engineering intern at Human Computer Lab</dd>
+          </div>
+          <div>
+            <dt>Looking for</dt>
+            <dd>An 8-month internship, January to August 2027</dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd><a href="mailto:runlangryt@gmail.com">runlangryt@gmail.com</a><br>
+                <a href="https://www.linkedin.com/in/runlang-tao" target="_blank" rel="noopener">LinkedIn</a></dd>
+            <!-- To add a résumé: save it as resume.pdf next to this file, then add this line above:
+                 <br><a href="resume.pdf">Résumé (PDF)</a> -->
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band wide" id="highlights" aria-labelledby="highlights-h">
+      <div class="label"><span class="num">02</span><h2 id="highlights-h">Highlights</h2></div>
+      <ul class="stats">
+        <li><span class="big"><span data-count="5">5</span><small>kg+</small></span><span class="what">Payload of my RSX rover gripper, up from about 1&nbsp;kg</span></li>
+        <li><span class="big"><span data-count="15">15</span><small>th of 116</small></span><span class="what">RSX at the 2026 University Rover Challenge, 1st in Canada</span></li>
+        <li><span class="big"><span data-count="0.5">0.5</span><small>%</small></span><span class="what">Gap between my Ansys model's peak temperature and the lab's reference</span></li>
+        <li><span class="big"><span data-count="3">3</span><small>of 3</small></span><span class="what">CSWP exam segments passed with perfect scores</span></li>
+      </ul>
+      <div class="ticker" aria-label="Tools I use">
+        <ul>
+          <li>SolidWorks</li>
+          <li>Onshape</li>
+          <li>Ansys</li>
+          <li>MATLAB</li>
+          <li>Simulink</li>
+          <li>Simscape Multibody</li>
+          <li>GD&amp;T</li>
+          <li>FDM 3D printing</li>
+          <li>Manual lathe and mill</li>
+          <li aria-hidden="true">SolidWorks</li>
+          <li aria-hidden="true">Onshape</li>
+          <li aria-hidden="true">Ansys</li>
+          <li aria-hidden="true">MATLAB</li>
+          <li aria-hidden="true">Simulink</li>
+          <li aria-hidden="true">Simscape Multibody</li>
+          <li aria-hidden="true">GD&amp;T</li>
+          <li aria-hidden="true">FDM 3D printing</li>
+          <li aria-hidden="true">Manual lathe and mill</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="showcase" id="featured" aria-labelledby="featured-h">
+    <div class="showcase-pin">
+      <div class="wrap showcase-top">
+        <div><span class="num">03</span><h2 id="featured-h">Selected projects</h2></div>
+        <div class="showcase-count" aria-hidden="true"><span class="now">01</span><span class="rail"><i></i></span><span>07</span></div>
+      </div>
+      <div class="track">
+        <a class="card" href="projects.html#end-effector">
+          <div class="shot"><img src="images/rsx-rover-urc-2026.webp" alt="The RSX rover in the Utah desert with the red gripper on its arm" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">RSX design team</span>
+            <h3>Rover arm end effector</h3>
+            <p>A rack-and-pinion gripper that raised payload from about 1&nbsp;kg to over 5&nbsp;kg and is 30% smaller.</p>
+            <span class="go">Read more <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="projects.html#lamp">
+          <div class="shot fit"><img src="images/lamp-render.png" alt="SolidWorks render of the robotic desk lamp" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">Design challenge</span>
+            <h3>4-DOF robotic desk lamp</h3>
+            <p>Servo sizing, touch sensing and FEA on every load-bearing part.</p>
+            <span class="go">Read more <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="projects.html#gearbox">
+          <div class="shot"><img src="images/gearbox-1.jpg" alt="The 3D printed gearbox parts in blue PLA" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">MIE243</span>
+            <h3>3:1 bevel gearbox</h3>
+            <p>Designed for 3D printing, then spin-tested at about 1500&nbsp;RPM.</p>
+            <span class="go">Read more <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="projects.html#cinematography-arm">
+          <div class="shot fit"><img src="images/cinematography-arm-1.jpg" alt="CAD model of the cinematography arm on its wheeled base" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">MIE243 team project</span>
+            <h3>Cinematography arm</h3>
+            <p>A long-reach camera arm, specified as a team. I did the arm and base CAD and drawings.</p>
+            <span class="go">Read more <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="projects.html#arm-simulation">
+          <div class="shot fit"><img src="images/arm-simulation-2.png" alt="Plots of the torque at each joint over a motion" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">Personal project</span>
+            <h3>Robot arm torque simulation</h3>
+            <p>From SolidWorks to Simscape: the torque each joint needs, before anything is built.</p>
+            <span class="go">Read more <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="projects.html#pneumatic-engine">
+          <div class="shot"><img src="images/pneumatic-engine-1.jpg" alt="The finished hand-machined pneumatic engine" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">George Brown College</span>
+            <h3>Pneumatic engine</h3>
+            <p>Machined from raw stock on a manual lathe, mill and drill press, and it runs.</p>
+            <span class="go">Read more <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card all" href="projects.html">
+          <span class="tag">All 7</span>
+          <h3>All projects <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+          <p>The full write-ups, with photos, analysis and documents.</p>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ==================== EXPERIENCE ==================== -->
-  <section class="band" id="experience" aria-labelledby="experience-h">
-    <h2 id="experience-h">Experience</h2>
-    <div class="band-body">
+  <div class="wrap">
 
-      <article class="entry">
-        <header class="entry-head">
-          <h3>Human Computer Lab</h3>
-          <p class="meta">2026 to present</p>
-        </header>
-        <p class="role">Mechanical engineering intern</p>
-        <ul>
-          <li>Design and revise parts and assemblies in CAD, including changes that make them easier to manufacture.</li>
-          <li>Check designs with hand calculations and simulation before changing geometry, covering fastened joints, stability and mass.</li>
-          <li>Produce engineering drawings with GD&amp;T for outside suppliers.</li>
+    <section class="band" id="experience-preview" aria-labelledby="experience-h">
+      <div class="label"><span class="num">04</span><h2 id="experience-h">Experience</h2></div>
+      <div class="band-body">
+        <ul class="rows">
+          <li><a href="experience.html#hcl"><strong>Human Computer Lab</strong><span>2026 to present</span><em>Mechanical engineering intern</em></a></li>
+          <li><a href="experience.html#research"><strong>Mechanics and Aerospace Design Lab, U&nbsp;of&nbsp;T</strong><span>April to July 2026</span><em>Undergraduate researcher, simulation</em></a></li>
+          <li><a href="experience.html#rsx"><strong>RSX, Robotics for Space Exploration</strong><span>U&nbsp;of&nbsp;T design team</span><em>Arm mechanical team member</em></a></li>
         </ul>
-        <dl class="specs">
-          <div><dt>Tools</dt><dd>Onshape, SolidWorks, Ansys, Python</dd></div>
-        </dl>
-      </article>
+        <a class="more" href="experience.html">All experience <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
 
-      <article class="entry" id="research">
-        <header class="entry-head">
-          <h3>Mechanics and Aerospace Design Lab, U&nbsp;of&nbsp;T</h3>
-          <p class="meta">April to July 2026</p>
-        </header>
-        <p class="role">Undergraduate researcher, simulation</p>
-        <p>Self-directed research training in Prof. Meguid's lab on electrically assisted manufacturing, where short, high-current pulses heat and soften metal from the inside so it can be formed with less force.</p>
-        <figure class="photos stack">
-          <img src="images/madl-current-density.png" alt="Ansys contour plot of current density in a titanium plate, with the current crowding at the sharp tip of an elliptical cavity">
-          <img src="images/madl-temperature.png" alt="Ansys contour plot of temperature at the cavity tip at the end of the pulse, with a refined mesh around the tip">
-          <figcaption>From my report: current density (top) and temperature (bottom) at the cavity tip at the end of the 800&nbsp;&micro;s pulse, with the refined mesh around the tip.</figcaption>
-        </figure>
-        <ul>
-          <li>Learned finite element fundamentals first (discretization, element types and order, boundary conditions, convergence testing) through two online courses, then practised on static structural and steady-state thermal models.</li>
-          <li>Built a sequentially coupled electro-thermo-mechanical transient model in Ansys of a titanium plate with an elliptical cavity (aspect ratio 10) under an 800&nbsp;&micro;s, 20,000&nbsp;A pulse: electric field, then Joule heating, then thermal stress.</li>
-          <li>Found that coarse elements averaged out the heat at the 0.05&nbsp;mm cavity tip and capped the peak temperature, so I refined the mesh locally with a sphere of influence down to 0.01&nbsp;mm elements.</li>
-          <li>At the end of the pulse my model peaked at about 2.0&nbsp;&times;&nbsp;10<sup>9</sup>&nbsp;A/m<sup>2</sup> current density and 881&nbsp;&deg;C at the tip, within 0.5% of the lab's reference temperature of 884.6&nbsp;&deg;C. My supervisor reviewed the model and called the results reasonable.</li>
-        </ul>
-        <dl class="specs">
-          <div><dt>Tools</dt><dd>Ansys Workbench (Coupled Field Transient, Static Structural)</dd></div>
-        </dl>
-      </article>
+    <section class="band" id="contact" aria-labelledby="contact-h">
+      <div class="label"><span class="num">05</span><h2 id="contact-h">Contact</h2></div>
+      <div class="band-body">
+        <p>I'm looking for an 8-month internship from January to August 2027. Email is the best way to reach me.</p>
+        <p class="cta"><a href="mailto:runlangryt@gmail.com">runlangryt@gmail.com</a></p>
+        <p><a href="https://www.linkedin.com/in/runlang-tao" target="_blank" rel="noopener">linkedin.com/in/runlang-tao</a></p>
+      </div>
+    </section>
 
-      <article class="entry">
-        <header class="entry-head">
-          <h3>RSX, Robotics for Space Exploration</h3>
-          <p class="meta">U&nbsp;of&nbsp;T design team</p>
-        </header>
-        <p class="role">Arm mechanical team member</p>
-        <ul>
-          <li>Mechanical member of the arm sub-team on U&nbsp;of&nbsp;T's student Mars rover team, which competes in the University Rover Challenge.</li>
-          <li>At the 2026 University Rover Challenge in Utah the team placed 15th of 116 teams worldwide and 1st in Canada, with my end effector on the rover's arm.</li>
-          <li>The team runs like a small engineering company, with sub-teams, team leads and formal design reviews.</li>
-          <li>My main project there is the <a href="#end-effector">rover arm end effector</a> below.</li>
-        </ul>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ==================== PROJECTS ==================== -->
-  <section class="band" id="projects" aria-labelledby="projects-h">
-    <h2 id="projects-h">Projects</h2>
-    <div class="band-body">
-
-      <article class="entry" id="end-effector">
-        <header class="entry-head">
-          <h3>Rover arm end effector</h3>
-          <p class="meta">RSX design team</p>
-        </header>
-        <p>A redesign of the gripper on the RSX rover arm for the University Rover Challenge.</p>
-        <figure class="photos stack">
-          <img src="images/rsx-rover-urc-2026.webp" alt="The RSX rover in the Utah desert at the 2026 University Rover Challenge, with the red two-rail gripper at the end of its arm">
-          <figcaption>The rover at the 2026 University Rover Challenge. My two-rail gripper is at the end of the arm, front left.</figcaption>
-        </figure>
-        <figure class="photos">
-          <img src="images/end-effector-1.jpg" alt="CAD model of the redesigned end effector: two jaws on a rack-and-pinion linear rail">
-          <img src="images/end-effector-2.jpg" alt="The RSX rover arm on the workbench, with its bevel gear drive, motor and wiring exposed">
-          <img src="images/end-effector-3.jpg" alt="A printed prototype of the gripper fitted to the rover arm">
-          <img src="images/end-effector-4.jpg" alt="3D printed prototype of the gripper in red PLA, with the rack visible between the jaws">
-          <!-- Optional caption: <figcaption>Write a caption here.</figcaption> -->
-        </figure>
-        <ul>
-          <li>Started from what was wrong with the previous end effector (size, cost, weight and torque transfer) and turned those into constraints for the redesign.</li>
-          <li>Replaced the old gripper mechanism with a rack-and-pinion linear rail design, raising payload capacity from about 1&nbsp;kg to over 5&nbsp;kg while making the end effector 30% smaller.</li>
-          <li>Backed up design decisions with SolidWorks and Ansys FEA and motion simulation, which cut prototype rounds from 10 to 6 and brought the full redesign in within 3 months.</li>
-          <li>Used design for manufacturing and online machining quotes to cut the arm team's material cost by 20%, with lighter parts that also reduce load on the arm's motors and harmonic drives.</li>
-          <li>Took the design through formal design reviews, worked in feedback from other sub-teams and adapted it to the competition's operating constraints.</li>
-        </ul>
-        <dl class="specs">
-          <div><dt>Methods</dt><dd>FEA, motion simulation, GD&amp;T, 3D printed prototypes, design reviews</dd></div>
-          <div><dt>Documents</dt><dd><a href="https://docs.google.com/document/d/1C_e868EnyTv-VPqqpMUvpy9npZmvu4yY68cKa1k163Y/edit" target="_blank" rel="noopener">Functions, objectives and constraints</a>, <a href="https://docs.google.com/document/d/1Puhvr6HWZAB5cjltkPC0WJSiHtqfQFyohakXvS270XI/edit?tab=t.0#heading=h.xvl5w3ujlolf" target="_blank" rel="noopener">Iteration notes</a> (Google Docs)</dd></div>
-        </dl>
-      </article>
-
-      <article class="entry" id="lamp">
-        <header class="entry-head">
-          <h3>4-DOF robotic desk lamp</h3>
-          <p class="meta">Take-home design challenge, May 2026</p>
-        </header>
-        <p>A two-week take-home challenge to design a robotic desk lamp with at least three degrees of freedom. I took it from requirements to a full engineering document.</p>
-        <figure class="photos">
-          <img src="images/lamp-render.png" alt="SolidWorks render of the 4-DOF lamp: round base, a servo-driven arm and a faceted drum-shaped head">
-          <img src="images/lamp-base-gears.png" alt="The lamp base with its shell hidden, showing the servo driving the bevel-gear pair that turns the arm">
-          <img src="images/lamp-touch-drum.png" alt="The lamp head with one outer panel hidden, showing a force-sensitive resistor mounted flat on the 14-face inner frame">
-          <figcaption>From my design document: the full lamp, the bevel-gear base with its shell hidden, and the touch drum with one panel removed to show a force sensor.</figcaption>
-        </figure>
-        <ul>
-          <li>Designed a 4-DOF arm on an orthogonal bevel-gear base. I sized the servos for a 1.88&nbsp;N&middot;m dynamic load (the static torque doubled to allow for slaps), then used a weighted decision matrix to put 1.9&nbsp;N&middot;m servos at the base and shoulder and lighter 0.6&nbsp;N&middot;m servos at the elbow and wrist.</li>
-          <li>Chose concepts with a constraints table, Pugh matrices, a weighted decision matrix and a morphological chart, and set a reliability target of 40,000 cycles.</li>
-          <li>Designed touch sensing with force-sensitive resistors on a 14-face PETG inner frame behind floating outer panels, plus an IMU to tell taps and strokes apart from the lamp's own motion.</li>
-          <li>Ran SolidWorks FEA on every load-bearing part. Adding splines and a larger radius to the shoulder pivot shaft cut its peak stress from 41.6 to 10.9&nbsp;MPa, raising its factor of safety from 1.2 to 4.6. The lowest factor of safety in the lamp is 2.7, inside my target of 2 to 3.</li>
-        </ul>
-        <figure class="photos stack">
-          <img src="images/lamp-fea-shaft-before.png" alt="SolidWorks FEA of the first shoulder pivot shaft under 1.9 N·m, with peak von Mises stress of about 41.6 MPa at the corner where the shaft meets its flange">
-          <img src="images/lamp-fea-shaft-after.png" alt="SolidWorks FEA of the redesigned splined shoulder pivot shaft under the same load, with peak stress of about 10.9 MPa">
-          <figcaption>Shoulder pivot shaft under the servo's full 1.9&nbsp;N&middot;m: the first design peaked at 41.6&nbsp;MPa (top); the splined redesign peaked at 10.9&nbsp;MPa (bottom).</figcaption>
-        </figure>
-        <dl class="specs">
-          <div><dt>Tools</dt><dd>SolidWorks CAD and FEA, decision matrices</dd></div>
-        </dl>
-      </article>
-
-      <article class="entry" id="gearbox">
-        <header class="entry-head">
-          <h3>3:1 bevel gearbox, 3D printed</h3>
-          <p class="meta">MIE243 Mechanical Design</p>
-        </header>
-        <p>An end-of-semester design and build project: a gearbox that turns the drive through 90 degrees, offsets the output axis and reduces speed 3:1, printed in under six hours.</p>
-        <figure class="photos">
-          <img src="images/gearbox-1.jpg" alt="The 3D printed gearbox parts in blue PLA before assembly: frame, lid, shafts, two bevel gears and two spur gears">
-          <img src="images/gearbox-2.jpg" alt="Assembly instructions from the design document, steps 1 to 7: the bevel gears and their shafts go into the frame">
-          <img src="images/gearbox-3.jpg" alt="Assembly instructions, steps 8 to 12: the spur gears, the last shaft and the lid">
-        </figure>
-        <ul>
-          <li>Calculated the gear tooth profiles so the gears mesh properly, and modelled the gearbox in SolidWorks with Toolbox and standard McMaster-Carr components.</li>
-          <li>Designed it for 3D printing in PLA: a hollow casing to save material and print time, simple shaft supports in place of printed bearings, and tolerances set so the parts fit and turn smoothly.</li>
-          <li>Spin-tested it with a drill at about 1500&nbsp;RPM for over 30 seconds, until heat from the drill melted the PLA.</li>
-          <li>For the next version: stiffer shaft supports to reduce shaking, and an output shaft that sits flush with the bottom of the casing.</li>
-          <li>Alongside the build, took apart existing machines in a series of dissections to see how real mechanisms are put together.</li>
-        </ul>
-        <dl class="specs">
-          <div><dt>Tools</dt><dd>SolidWorks, FDM 3D printing in PLA</dd></div>
-          <div><dt>Documents</dt><dd><a href="https://docs.google.com/document/d/1ETkWQNbyp0jonpbelBilaJIjvI12j-z2WeEdBy-Up3w/edit?tab=t.0" target="_blank" rel="noopener">Design justification</a> (Google Doc)</dd></div>
-          <div><dt>Video</dt><dd><a href="https://drive.google.com/file/d/1LpfY36gQRWCZ0BrZzFPSzFuJKIvziQE-/view" target="_blank" rel="noopener">Drill spin test</a> (Google Drive)</dd></div>
-        </dl>
-      </article>
-
-      <article class="entry" id="cinematography-arm">
-        <header class="entry-head">
-          <h3>Cinematography arm</h3>
-          <p class="meta">MIE243 Mechanical Design</p>
-        </header>
-        <p>A team project to specify and design a long-reach robotic arm that moves a camera smoothly through 3D space for an advertisement shoot.</p>
-        <figure class="photos">
-          <img src="images/cinematography-arm-1.jpg" alt="CAD model of the cinematography arm: a three-link arm on a wheeled base, with the camera mount at the end">
-          <img src="images/cinematography-arm-camera-end.png" alt="Side view of the camera end: the roll motor drives a spur-gear pair, and the yaw motor sits under the camera mount">
-          <img src="images/cinematography-arm-drawing.png" alt="Engineering drawing of the arm assembly in three views plus an isometric view, about 900 mm long">
-          <figcaption>From our team&rsquo;s specification: the full design, the camera end (roll motor in red, yaw motor in green), and my engineering drawing of the arm.</figcaption>
-        </figure>
-        <ul>
-          <li>Coordinated the team and did the research behind the specifications: joint placement, degrees of freedom, motor selection and structural materials.</li>
-          <li>Modelled the arm and the wheeled base in SolidWorks and made their engineering drawings.</li>
-          <li>Worked through several candidate designs, checking each against torque, reach, cost and integration constraints, then refined the CAD.</li>
-          <li>Checked the camera motors with torque estimates: the yaw axis needs about 0.23&nbsp;N&middot;m, well under the Neo&nbsp;550&rsquo;s 0.97&nbsp;N&middot;m stall torque even with a 3&times; safety factor, so it mounts directly; the roll axis needs about 0.33&nbsp;N&middot;m and runs through a 2:1 spur-gear pair.</li>
-          <li>Documented the final design in an engineering specification with a parts list, exploded views and engineering drawings, and delivered it a week ahead of schedule while meeting all of the client's goals.</li>
-        </ul>
-        <dl class="specs">
-          <div><dt>Tools</dt><dd>SolidWorks</dd></div>
-          <div><dt>Documents</dt><dd><a href="https://docs.google.com/document/d/185lEPme3DTz2oNU9HBbJA27dvAAuv1rUaMyhv36vI7M/edit?tab=t.0" target="_blank" rel="noopener">Engineering specification</a> (Google Doc)</dd></div>
-        </dl>
-      </article>
-
-      <article class="entry" id="arm-simulation">
-        <header class="entry-head">
-          <h3>Robot arm torque simulation</h3>
-          <p class="meta">Personal project</p>
-        </header>
-        <p>A way to check whether a robot arm design can physically make a motion before anything is built.</p>
-        <figure class="photos stack">
-          <img src="images/arm-simulation-1.png" alt="Simulink block diagram of the arm: world frame, base, three revolute joints and rigid links, each joint driven by a motion signal">
-          <img src="images/arm-simulation-2.png" alt="Three scope plots of the torque needed at each joint over the motion">
-        </figure>
-        <ul>
-          <li>Exported a SolidWorks arm assembly into Simulink with Simscape Multibody Link, keeping its mass properties, centres of gravity and joint geometry.</li>
-          <li>Set up the world frame and mechanism configuration, then calculated the torque each revolute joint needs for a given motion.</li>
-          <li>Plotted the joint torques and compared them with the design specifications to spot where a motor or the structure would fall short. For a 41.1&nbsp;kg arm accelerating at 9&nbsp;rad/s<sup>2</sup>, it showed the joints needed motors of about 40&nbsp;N&middot;m before anything was built.</li>
-        </ul>
-        <dl class="specs">
-          <div><dt>Tools</dt><dd>MATLAB, Simulink, Simscape Multibody, SolidWorks</dd></div>
-          <div><dt>Video</dt><dd><a href="https://drive.google.com/file/d/1V6zGS5y-A4TAHKIv39eJrl994N_EICzg/view" target="_blank" rel="noopener">Simulated arm motion</a> (Google Drive)</dd></div>
-        </dl>
-      </article>
-
-      <article class="entry" id="pneumatic-engine">
-        <header class="entry-head">
-          <h3>Pneumatic engine, machined by hand</h3>
-          <p class="meta">George Brown College</p>
-        </header>
-        <p>A working pneumatic engine made from raw stock during an intensive machine shop course.</p>
-        <figure class="photos">
-          <img src="images/pneumatic-engine-1.jpg" alt="The finished pneumatic engine on a turntable: cylinder and piston on a machined upright, with the crank disc and flywheel below">
-        </figure>
-        <ul>
-          <li>Machined the parts on a manual lathe, mill and drill press, then assembled the engine and got it running.</li>
-          <li>Learned first-hand how part geometry drives machining time and cost, and why tolerances have to be chosen on purpose for parts to fit and work.</li>
-          <li>Afterwards rebuilt the full assembly in SolidWorks on my own. The clearances in CAD matched the fit of the real parts.</li>
-        </ul>
-        <dl class="specs">
-          <div><dt>Tools</dt><dd>Manual lathe, mill, drill press, SolidWorks</dd></div>
-          <div><dt>Video</dt><dd><a href="https://drive.google.com/file/d/1CsU1WVTkJT5nQYFzURZunW8oqtfKE-KM/view" target="_blank" rel="noopener">Engine running</a> (Google Drive)</dd></div>
-        </dl>
-      </article>
-
-      <article class="entry" id="client-design">
-        <header class="entry-head">
-          <h3>First-year client design projects</h3>
-          <p class="meta">APS111 and APS112</p>
-        </header>
-        <p>Two team redesign projects for the Bahen Centre at U&nbsp;of&nbsp;T, in Engineering Strategies and Practice I and II.</p>
-        <figure class="photos">
-          <img src="images/client-design-1.jpg" alt="Radar chart of peer and self ratings in APS111 for commitment, communication, capabilities, focus and standards">
-          <img src="images/client-design-2.jpg" alt="Radar chart of peer and self ratings in APS112, with every peer rating at 4.4 or above">
-          <figcaption>Peer and self ratings from the team assessments in APS111 (left) and APS112 (right).</figcaption>
-        </figure>
-        <ul>
-          <li>Team coordinator on both: ran meetings, organized the task schedule and led design discussions.</li>
-          <li>Set up team charters and tracked timelines with Gantt charts.</li>
-          <li>Used peer and self-assessments to improve how I worked. After feedback on the first project I planned better, and my contribution was stronger in the second.</li>
-          <li>A teammate on the second project wrote that my work &ldquo;sets a good example for the rest of us&rdquo;.</li>
-        </ul>
-        <dl class="specs">
-          <div><dt>Documents</dt><dd><a href="https://docs.google.com/document/d/1cZh4s6X8n0nvHU1wpgTS4wekNlbDCaey/edit" target="_blank" rel="noopener">APS112 conceptual design specification</a> (Google Doc)</dd></div>
-        </dl>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ==================== CERTIFICATIONS ==================== -->
-  <section class="band" id="certifications" aria-labelledby="certifications-h">
-    <h2 id="certifications-h">Certifications</h2>
-    <div class="band-body">
-
-      <article class="entry">
-        <header class="entry-head">
-          <h3>CSWP, Certified SOLIDWORKS Professional</h3>
-          <p class="meta">January 2026</p>
-        </header>
-        <p>Passed all three segments with perfect scores, finishing each well inside the time limit: 53 of 70, 34 of 50 and 61 of 80 minutes. To prepare I modelled all 25 years of Dassault Syst&egrave;mes Model Mania parts.</p>
-        <figure class="photos">
-          <img src="images/cswp-certificate.jpg" alt="Certificate from Dassault Systèmes conferring SOLIDWORKS Design Professional on Runlang Tao, dated January 2, 2026">
-        </figure>
-        <figure class="photos">
-          <img src="images/cswp-segment-1.jpg" alt="Segment 1 result: passed with 105 of 105 points in 53 minutes">
-          <img src="images/cswp-segment-2.jpg" alt="Segment 2 result: passed with 104 of 104 points in 34 minutes">
-          <img src="images/cswp-segment-3.jpg" alt="Segment 3 result: passed with 109 of 109 points in 61 minutes">
-        </figure>
-      </article>
-
-      <article class="entry">
-        <header class="entry-head">
-          <h3>CSWA, Certified SOLIDWORKS Associate</h3>
-          <p class="meta">December 2025</p>
-        </header>
-        <p>Passed with 235 of 240 points, finishing in 116 of the 180 minutes allowed.</p>
-        <figure class="photos">
-          <img src="images/cswa-certificate.jpg" alt="Certificate from Dassault Systèmes conferring SOLIDWORKS CAD Design Associate on Runlang Tao, dated December 5, 2025">
-          <img src="images/cswa-result.jpg" alt="CSWA exam result: passed with 235 of 240 points, 13 of 14 questions correct, in 116 minutes">
-        </figure>
-      </article>
-
-      <article class="entry">
-        <header class="entry-head">
-          <h3>Other training and certificates</h3>
-        </header>
-        <ul>
-          <li>Onshape by PTC: CAD Basics, Onshape Fundamentals, Configurations, and Top-Down Design (July 2026)</li>
-          <li>Basic machining: machine shop safety, lathe, mill and drill press, University of Toronto with training at George Brown College (October 2025)</li>
-          <li>MATLAB Onramp, MathWorks (August 2025)</li>
-          <li>WHMIS and lab health and safety training, U&nbsp;of&nbsp;T Mechanical and Industrial Engineering (August 2025)</li>
-          <li>Standard First Aid and CPR, Canadian Red Cross (May 2025, valid to May 2028)</li>
-        </ul>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ==================== TOOLS ==================== -->
-  <section class="band" id="tools" aria-labelledby="tools-h">
-    <h2 id="tools-h">Tools</h2>
-    <div class="band-body">
-      <dl class="specs">
-        <div><dt>CAD</dt><dd>SolidWorks, Onshape</dd></div>
-        <div><dt>Analysis</dt><dd>FEA in SolidWorks and Ansys (static, thermal and coupled transient), MATLAB, Simulink, Simscape Multibody</dd></div>
-        <div><dt>Making</dt><dd>FDM 3D printing, manual lathe, mill, drill press</dd></div>
-        <div><dt>Drawings</dt><dd>Engineering drawings, GD&amp;T, design specifications</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ==================== CONTACT ==================== -->
-  <section class="band" id="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h">Contact</h2>
-    <div class="band-body">
-      <p>I'm looking for an 8-month internship from January to August 2027. Email is the best way to reach me.</p>
-      <p><a href="mailto:runlangryt@gmail.com">runlangryt@gmail.com</a><br>
-         <a href="https://www.linkedin.com/in/runlang-tao" target="_blank" rel="noopener">linkedin.com/in/runlang-tao</a></p>
-    </div>
-  </section>
-
+  </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot">
-    <p>Runlang Tao</p>
-    <p>Last updated November 2026</p>
+  <div class="wrap foot-top">
+    <div>
+      <h2>Runlang Tao</h2>
+      <p>Mechanical engineering student at the University of Toronto, looking for an 8-month internship from January to August 2027.</p>
+    </div>
+    <div>
+      <span class="h">Pages</span>
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="certifications.html">Certifications</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="h">Contact</span>
+      <ul>
+        <li><a href="mailto:runlangryt@gmail.com">runlangryt@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/runlang-tao" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>&copy; 2026 Runlang Tao</p>
+    <p>Last updated December 2026</p>
   </div>
 </footer>
 
