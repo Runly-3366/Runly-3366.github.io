@@ -335,7 +335,7 @@
   <section class="band" id="about" aria-labelledby="about-h">
     <h2 id="about-h">About</h2>
     <div class="band-body">
-      <p>I'm a Mechanical Engineering student at U&nbsp;of&nbsp;T, taking a gap year to work as a mechanical engineering intern at Human Computer Lab before I return for third year in September 2027. So far I've redesigned a rover gripper with RSX, U&nbsp;of&nbsp;T's space robotics team, 3D printed and spin-tested a gearbox, and machined a pneumatic engine by hand.</p>
+      <p>I'm a Mechanical Engineering student at U&nbsp;of&nbsp;T, taking a gap year to work as a mechanical engineering intern at Human Computer Lab before I return for third year in September 2027. So far I've redesigned the gripper on U&nbsp;of&nbsp;T's competition Mars rover with RSX, run multiphysics simulations in Ansys as an undergraduate researcher, 3D printed and spin-tested a gearbox, and machined a pneumatic engine by hand.</p>
       <p>I want to work in robotics, and space robotics most of all.</p>
 
       <dl class="facts">
@@ -383,6 +383,30 @@
         </dl>
       </article>
 
+      <article class="entry" id="research">
+        <header class="entry-head">
+          <h3>Mechanics and Aerospace Design Lab, U&nbsp;of&nbsp;T</h3>
+          <p class="meta">April to July 2026</p>
+        </header>
+        <p class="role">Undergraduate researcher, simulation</p>
+        <p>Self-directed research training in Prof. Meguid's lab on electrically assisted manufacturing, where short, high-current pulses heat and soften metal from the inside so it can be formed with less force.</p>
+        <figure class="photos stack">
+          <img src="images/madl-current-density.png" alt="Ansys contour plot of current density in a titanium plate, with the current crowding at the sharp tip of an elliptical cavity">
+          <img src="images/madl-temperature.png" alt="Ansys contour plot of temperature at the cavity tip at the end of the pulse, with a refined mesh around the tip">
+          <figcaption>From my report: current density (top) and temperature (bottom) at the cavity tip at the end of the 800&nbsp;&micro;s pulse, with the refined mesh around the tip.</figcaption>
+        </figure>
+        <ul>
+          <li>Learned finite element fundamentals first (discretization, element types and order, boundary conditions, convergence testing) through two online courses, then practised on static structural and steady-state thermal models.</li>
+          <li>Built a sequentially coupled electro-thermo-mechanical transient model in Ansys of a titanium plate with an elliptical cavity (aspect ratio 10) under an 800&nbsp;&micro;s, 20,000&nbsp;A pulse: electric field, then Joule heating, then thermal stress.</li>
+          <li>Found that coarse elements averaged out the heat at the 0.05&nbsp;mm cavity tip and capped the peak temperature, so I refined the mesh locally with a sphere of influence down to 0.01&nbsp;mm elements.</li>
+          <li>At the end of the pulse my model peaked at about 2.0&nbsp;&times;&nbsp;10<sup>9</sup>&nbsp;A/m<sup>2</sup> current density and 881&nbsp;&deg;C at the tip, within 0.5% of the lab's reference temperature of 884.6&nbsp;&deg;C. My supervisor reviewed the model and called the results reasonable.</li>
+          <li>The lab's reference stress at the tip, about 895&nbsp;MPa, is above titanium's yield strength, so an elastic model is only a baseline. The next phase would add elasto-plastic material behaviour.</li>
+        </ul>
+        <dl class="specs">
+          <div><dt>Tools</dt><dd>Ansys Workbench (Coupled Field Transient, Static Structural)</dd></div>
+        </dl>
+      </article>
+
       <article class="entry">
         <header class="entry-head">
           <h3>RSX, Robotics for Space Exploration</h3>
@@ -390,7 +414,8 @@
         </header>
         <p class="role">Arm mechanical team member</p>
         <ul>
-          <li>Mechanical member of the arm sub-team on U&nbsp;of&nbsp;T's student rover team, which competes in the University Rover Challenge.</li>
+          <li>Mechanical member of the arm sub-team on U&nbsp;of&nbsp;T's student Mars rover team, which competes in the University Rover Challenge.</li>
+          <li>At the 2026 University Rover Challenge in Utah the team placed 15th of 116 teams worldwide and 1st in Canada, with my end effector on the rover's arm.</li>
           <li>The team runs like a small engineering company, with sub-teams, team leads and formal design reviews.</li>
           <li>My main project there is the <a href="#end-effector">rover arm end effector</a> below.</li>
         </ul>
@@ -410,6 +435,10 @@
           <p class="meta">RSX design team</p>
         </header>
         <p>A redesign of the gripper on the RSX rover arm for the University Rover Challenge.</p>
+        <figure class="photos stack">
+          <img src="images/rsx-rover-urc-2026.webp" alt="The RSX rover in the Utah desert at the 2026 University Rover Challenge, with the red two-rail gripper at the end of its arm">
+          <figcaption>The rover at the 2026 University Rover Challenge. My two-rail gripper is at the end of the arm, front left.</figcaption>
+        </figure>
         <figure class="photos">
           <img src="images/end-effector-1.jpg" alt="CAD model of the redesigned end effector: two jaws on a rack-and-pinion linear rail">
           <img src="images/end-effector-2.jpg" alt="The RSX rover arm on the workbench, with its bevel gear drive, motor and wiring exposed">
@@ -419,13 +448,31 @@
         </figure>
         <ul>
           <li>Started from what was wrong with the previous end effector (size, cost, weight and torque transfer) and turned those into constraints for the redesign.</li>
-          <li>Researched mechanisms and designed a rack-and-pinion linear rail gripper so the arm can grip and handle objects around the rover.</li>
-          <li>Backed up design decisions with FEA, then 3D printed prototypes and tested them with the team leads.</li>
+          <li>Replaced the old gripper mechanism with a rack-and-pinion linear rail design, raising payload capacity from about 1&nbsp;kg to over 5&nbsp;kg while making the end effector 30% smaller.</li>
+          <li>Backed up design decisions with SolidWorks and Ansys FEA and motion simulation, which cut prototype rounds from 10 to 6 and brought the full redesign in within 3 months.</li>
+          <li>Used design for manufacturing and online machining quotes to cut the arm team's material cost by 20%, with lighter parts that also reduce load on the arm's motors and harmonic drives.</li>
           <li>Took the design through formal design reviews, worked in feedback from other sub-teams and adapted it to the competition's operating constraints.</li>
         </ul>
         <dl class="specs">
-          <div><dt>Methods</dt><dd>FEA, 3D printed prototypes, design reviews</dd></div>
+          <div><dt>Methods</dt><dd>FEA, motion simulation, GD&amp;T, 3D printed prototypes, design reviews</dd></div>
           <div><dt>Documents</dt><dd><a href="https://docs.google.com/document/d/1C_e868EnyTv-VPqqpMUvpy9npZmvu4yY68cKa1k163Y/edit" target="_blank" rel="noopener">Functions, objectives and constraints</a>, <a href="https://docs.google.com/document/d/1Puhvr6HWZAB5cjltkPC0WJSiHtqfQFyohakXvS270XI/edit?tab=t.0#heading=h.xvl5w3ujlolf" target="_blank" rel="noopener">Iteration notes</a> (Google Docs)</dd></div>
+        </dl>
+      </article>
+
+      <article class="entry" id="lamp">
+        <header class="entry-head">
+          <h3>4-DOF robotic desk lamp</h3>
+          <p class="meta">Take-home design challenge, May 2026</p>
+        </header>
+        <p>A two-week take-home challenge to design a robotic desk lamp with at least three degrees of freedom. I took it from requirements to a full engineering document.</p>
+        <ul>
+          <li>Designed a 4-DOF arm on an orthogonal bevel-gear base, driven by a chain of smart servos sized for a 1.8&nbsp;N&middot;m dynamic load. When 3&nbsp;N&middot;m servos blew the budget, I revisited the load case and resized.</li>
+          <li>Chose concepts with a constraints table, Pugh matrices, a weighted decision matrix and a morphological chart, and set a reliability target of 40,000 cycles.</li>
+          <li>Designed touch sensing with force-sensitive resistors on a 14-face PETG inner frame behind floating outer panels, plus an IMU to tell taps and strokes apart from the lamp's own motion.</li>
+          <li>Ran SolidWorks FEA on every load-bearing part. A redesign cut the worst peak stress from 41.6 to 10.9&nbsp;MPa, raising its factor of safety from 1.2 to 4.6, with a lowest system factor of safety of 2.7.</li>
+        </ul>
+        <dl class="specs">
+          <div><dt>Tools</dt><dd>SolidWorks CAD and FEA, decision matrices</dd></div>
         </dl>
       </article>
 
@@ -443,7 +490,7 @@
         <ul>
           <li>Calculated the gear tooth profiles so the gears mesh properly, and modelled the gearbox in SolidWorks with Toolbox and standard McMaster-Carr components.</li>
           <li>Designed it for 3D printing in PLA: a hollow casing to save material and print time, simple shaft supports in place of printed bearings, and tolerances set so the parts fit and turn smoothly.</li>
-          <li>Spin-tested it with a drill. It ran at high RPM until heat from the drill melted the PLA.</li>
+          <li>Spin-tested it with a drill at about 1500&nbsp;RPM for over 30 seconds, until heat from the drill melted the PLA.</li>
           <li>For the next version: stiffer shaft supports to reduce shaking, and an output shaft that sits flush with the bottom of the casing.</li>
           <li>Alongside the build, took apart existing machines in a series of dissections to see how real mechanisms are put together.</li>
         </ul>
@@ -467,7 +514,8 @@
           <li>Coordinated the team and did the research behind the specifications: joint placement, degrees of freedom, motor selection and structural materials.</li>
           <li>Built the first candidate model in SolidWorks and ran basic FEA to estimate what the design could handle.</li>
           <li>Worked through several candidate designs, checking each against torque, reach, cost and integration constraints, then refined the CAD.</li>
-          <li>Documented the final design in an engineering specification with a parts list, exploded views and engineering drawings.</li>
+          <li>Feasibility prototyping raised the arm from 1 to 3 degrees of freedom, and reworking moments and gear ratios cut the required motor torque by 76%, from 0.97 to 0.23&nbsp;N&middot;m.</li>
+          <li>Documented the final design in an engineering specification with a parts list, exploded views and engineering drawings, and delivered it a week ahead of schedule while meeting all of the client's goals.</li>
         </ul>
         <dl class="specs">
           <div><dt>Tools</dt><dd>SolidWorks for CAD and FEA</dd></div>
@@ -488,7 +536,7 @@
         <ul>
           <li>Exported a SolidWorks arm assembly into Simulink with Simscape Multibody Link, keeping its mass properties, centres of gravity and joint geometry.</li>
           <li>Set up the world frame and mechanism configuration, then calculated the torque each revolute joint needs for a given motion.</li>
-          <li>Plotted the joint torques and compared them with the design specifications to spot where a motor or the structure would fall short.</li>
+          <li>Plotted the joint torques and compared them with the design specifications to spot where a motor or the structure would fall short. For a 41.1&nbsp;kg arm accelerating at 9&nbsp;rad/s<sup>2</sup>, it showed the joints needed motors of about 40&nbsp;N&middot;m before anything was built.</li>
         </ul>
         <dl class="specs">
           <div><dt>Tools</dt><dd>MATLAB, Simulink, Simscape Multibody, SolidWorks</dd></div>
@@ -574,6 +622,19 @@
         </figure>
       </article>
 
+      <article class="entry">
+        <header class="entry-head">
+          <h3>Other training and certificates</h3>
+        </header>
+        <ul>
+          <li>Onshape by PTC: CAD Basics, Onshape Fundamentals, Configurations, and Top-Down Design (July 2026)</li>
+          <li>Basic machining: machine shop safety, lathe, mill and drill press, University of Toronto with training at George Brown College (October 2025)</li>
+          <li>MATLAB Onramp, MathWorks (August 2025)</li>
+          <li>WHMIS and lab health and safety training, U&nbsp;of&nbsp;T Mechanical and Industrial Engineering (August 2025)</li>
+          <li>Standard First Aid and CPR, Canadian Red Cross (May 2025, valid to May 2028)</li>
+        </ul>
+      </article>
+
     </div>
   </section>
 
@@ -583,7 +644,7 @@
     <div class="band-body">
       <dl class="specs">
         <div><dt>CAD</dt><dd>SolidWorks, Onshape</dd></div>
-        <div><dt>Analysis</dt><dd>FEA in SolidWorks and Ansys, MATLAB, Simulink, Simscape Multibody</dd></div>
+        <div><dt>Analysis</dt><dd>FEA in SolidWorks and Ansys (static, thermal and coupled transient), MATLAB, Simulink, Simscape Multibody</dd></div>
         <div><dt>Making</dt><dd>FDM 3D printing, manual lathe, mill, drill press</dd></div>
         <div><dt>Drawings</dt><dd>Engineering drawings, GD&amp;T, design specifications</dd></div>
       </dl>
