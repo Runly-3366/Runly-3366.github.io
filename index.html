@@ -464,12 +464,23 @@
           <p class="meta">Take-home design challenge, May 2026</p>
         </header>
         <p>A two-week take-home challenge to design a robotic desk lamp with at least three degrees of freedom. I took it from requirements to a full engineering document.</p>
+        <figure class="photos">
+          <img src="images/lamp-render.png" alt="SolidWorks render of the 4-DOF lamp: round base, a servo-driven arm and a faceted drum-shaped head">
+          <img src="images/lamp-base-gears.png" alt="The lamp base with its shell hidden, showing the servo driving the bevel-gear pair that turns the arm">
+          <img src="images/lamp-touch-drum.png" alt="The lamp head with one outer panel hidden, showing a force-sensitive resistor mounted flat on the 14-face inner frame">
+          <figcaption>From my design document: the full lamp, the bevel-gear base with its shell hidden, and the touch drum with one panel removed to show a force sensor.</figcaption>
+        </figure>
         <ul>
-          <li>Designed a 4-DOF arm on an orthogonal bevel-gear base, driven by a chain of smart servos sized for a 1.8&nbsp;N&middot;m dynamic load. When 3&nbsp;N&middot;m servos blew the budget, I revisited the load case and resized.</li>
+          <li>Designed a 4-DOF arm on an orthogonal bevel-gear base. I sized the servos for a 1.88&nbsp;N&middot;m dynamic load (the static torque doubled to allow for slaps), then used a weighted decision matrix to put 1.9&nbsp;N&middot;m servos at the base and shoulder and lighter 0.6&nbsp;N&middot;m servos at the elbow and wrist.</li>
           <li>Chose concepts with a constraints table, Pugh matrices, a weighted decision matrix and a morphological chart, and set a reliability target of 40,000 cycles.</li>
           <li>Designed touch sensing with force-sensitive resistors on a 14-face PETG inner frame behind floating outer panels, plus an IMU to tell taps and strokes apart from the lamp's own motion.</li>
-          <li>Ran SolidWorks FEA on every load-bearing part. A redesign cut the worst peak stress from 41.6 to 10.9&nbsp;MPa, raising its factor of safety from 1.2 to 4.6, with a lowest system factor of safety of 2.7.</li>
+          <li>Ran SolidWorks FEA on every load-bearing part. Adding splines and a larger radius to the shoulder pivot shaft cut its peak stress from 41.6 to 10.9&nbsp;MPa, raising its factor of safety from 1.2 to 4.6. The lowest factor of safety in the lamp is 2.7, inside my target of 2 to 3.</li>
         </ul>
+        <figure class="photos stack">
+          <img src="images/lamp-fea-shaft-before.png" alt="SolidWorks FEA of the first shoulder pivot shaft under 1.9 N·m, with peak von Mises stress of about 41.6 MPa at the corner where the shaft meets its flange">
+          <img src="images/lamp-fea-shaft-after.png" alt="SolidWorks FEA of the redesigned splined shoulder pivot shaft under the same load, with peak stress of about 10.9 MPa">
+          <figcaption>Shoulder pivot shaft under the servo's full 1.9&nbsp;N&middot;m: the first design peaked at 41.6&nbsp;MPa (top); the splined redesign peaked at 10.9&nbsp;MPa (bottom).</figcaption>
+        </figure>
         <dl class="specs">
           <div><dt>Tools</dt><dd>SolidWorks CAD and FEA, decision matrices</dd></div>
         </dl>
