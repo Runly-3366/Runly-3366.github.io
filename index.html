@@ -519,16 +519,19 @@
         <p>A team project to specify and design a long-reach robotic arm that moves a camera smoothly through 3D space for an advertisement shoot.</p>
         <figure class="photos">
           <img src="images/cinematography-arm-1.jpg" alt="CAD model of the cinematography arm: a three-link arm on a wheeled base, with the camera mount at the end">
+          <img src="images/cinematography-arm-camera-end.png" alt="Side view of the camera end: the roll motor drives a spur-gear pair, and the yaw motor sits under the camera mount">
+          <img src="images/cinematography-arm-drawing.png" alt="Engineering drawing of the arm assembly in three views plus an isometric view, about 900 mm long">
+          <figcaption>From our team&rsquo;s specification: the full design, the camera end (roll motor in red, yaw motor in green), and my engineering drawing of the arm.</figcaption>
         </figure>
         <ul>
           <li>Coordinated the team and did the research behind the specifications: joint placement, degrees of freedom, motor selection and structural materials.</li>
-          <li>Built the first candidate model in SolidWorks and ran basic FEA to estimate what the design could handle.</li>
+          <li>Modelled the arm and the wheeled base in SolidWorks and made their engineering drawings.</li>
           <li>Worked through several candidate designs, checking each against torque, reach, cost and integration constraints, then refined the CAD.</li>
-          <li>Feasibility prototyping raised the arm from 1 to 3 degrees of freedom, and reworking moments and gear ratios cut the required motor torque by 76%, from 0.97 to 0.23&nbsp;N&middot;m.</li>
+          <li>Checked the camera motors with torque estimates: the yaw axis needs about 0.23&nbsp;N&middot;m, well under the Neo&nbsp;550&rsquo;s 0.97&nbsp;N&middot;m stall torque even with a 3&times; safety factor, so it mounts directly; the roll axis needs about 0.33&nbsp;N&middot;m and runs through a 2:1 spur-gear pair.</li>
           <li>Documented the final design in an engineering specification with a parts list, exploded views and engineering drawings, and delivered it a week ahead of schedule while meeting all of the client's goals.</li>
         </ul>
         <dl class="specs">
-          <div><dt>Tools</dt><dd>SolidWorks for CAD and FEA</dd></div>
+          <div><dt>Tools</dt><dd>SolidWorks</dd></div>
           <div><dt>Documents</dt><dd><a href="https://docs.google.com/document/d/185lEPme3DTz2oNU9HBbJA27dvAAuv1rUaMyhv36vI7M/edit?tab=t.0" target="_blank" rel="noopener">Engineering specification</a> (Google Doc)</dd></div>
         </dl>
       </article>
