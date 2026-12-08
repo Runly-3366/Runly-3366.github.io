@@ -22,6 +22,7 @@
 -->
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
+<script src="assets/stl-viewer.js" defer></script>
 <noscript><style>.photos { display: grid; } .photos img { display: block; }</style></noscript>
 </head>
 
@@ -70,7 +71,7 @@
           <li><a href="#cinematography-arm">Cinematography arm</a></li>
           <li><a href="#arm-simulation">Arm torque simulation</a></li>
           <li><a href="#pneumatic-engine">Pneumatic engine</a></li>
-          <li><a href="#client-design">First-year client projects</a></li>
+          <li><a href="#client-design">Client projects and teamwork</a></li>
         </ul>
       </nav>
       <div class="band-body">
@@ -91,6 +92,12 @@
           <img src="images/end-effector-3.jpg" alt="A printed prototype of the gripper fitted to the rover arm">
           <img src="images/end-effector-4.jpg" alt="3D printed prototype of the gripper in red PLA, with the rack visible between the jaws">
           <!-- Optional caption: <figcaption>Write a caption here.</figcaption> -->
+        </figure>
+        <figure class="model" data-stl="models/rsx-gripper.stl" data-name="RSX rover gripper assembly">
+          <figcaption>3D model of the gripper assembly (2026 CAD). Drag to rotate.</figcaption>
+        </figure>
+        <figure class="model" data-stl="models/rsx-end-effector-full.stl" data-name="RSX full end effector with wrist drive">
+          <figcaption>The full end effector with the wrist&rsquo;s bevel gear drive and harmonic drive (2025 CAD).</figcaption>
         </figure>
         <ul>
           <li>Started from what was wrong with the previous end effector (size, cost, weight and torque transfer) and turned those into constraints for the redesign.</li>
@@ -116,6 +123,9 @@
           <img src="images/lamp-base-gears.png" alt="The lamp base with its shell hidden, showing the servo driving the bevel-gear pair that turns the arm">
           <img src="images/lamp-touch-drum.png" alt="The lamp head with one outer panel hidden, showing a force-sensitive resistor mounted flat on the 14-face inner frame">
           <figcaption>From my design document: the full lamp, the bevel-gear base with its shell hidden, and the touch drum with one panel removed to show a force sensor.</figcaption>
+        </figure>
+        <figure class="model" data-stl="models/desk-lamp.stl" data-name="4-DOF desk lamp assembly">
+          <figcaption>3D model of the full lamp assembly, including the servos and electronics. Drag to rotate.</figcaption>
         </figure>
         <ul>
           <li>Designed a 4-DOF arm on an orthogonal bevel-gear base. I sized the servos for a 1.88&nbsp;N&middot;m dynamic load (the static torque doubled to allow for slaps), then used a weighted decision matrix to put 1.9&nbsp;N&middot;m servos at the base and shoulder and lighter 0.6&nbsp;N&middot;m servos at the elbow and wrist.</li>
@@ -144,6 +154,9 @@
           <img src="images/gearbox-2.jpg" alt="Assembly instructions from the design document, steps 1 to 7: the bevel gears and their shafts go into the frame">
           <img src="images/gearbox-3.jpg" alt="Assembly instructions, steps 8 to 12: the spur gears, the last shaft and the lid">
         </figure>
+        <figure class="model" data-stl="models/bevel-gearbox.stl" data-name="3:1 bevel gearbox assembly">
+          <figcaption>3D model of the gearbox assembly. Drag to rotate.</figcaption>
+        </figure>
         <ul>
           <li>Calculated the gear tooth profiles so the gears mesh properly, and modelled the gearbox in SolidWorks with Toolbox and standard McMaster-Carr components.</li>
           <li>Designed it for 3D printing in PLA: a hollow casing to save material and print time, simple shaft supports in place of printed bearings, and tolerances set so the parts fit and turn smoothly.</li>
@@ -169,6 +182,9 @@
           <img src="images/cinematography-arm-camera-end.png" alt="Side view of the camera end: the roll motor drives a spur-gear pair, and the yaw motor sits under the camera mount">
           <img src="images/cinematography-arm-drawing.png" alt="Engineering drawing of the arm assembly in three views plus an isometric view, about 900 mm long">
           <figcaption>From our team&rsquo;s specification: the full design, the camera end (roll motor in red, yaw motor in green), and my engineering drawing of the arm.</figcaption>
+        </figure>
+        <figure class="model" data-stl="models/cinematography-arm.stl" data-name="Cinematography arm assembly">
+          <figcaption>The full arm assembly from the team CAD (I modelled the arm and base). Drag to rotate.</figcaption>
         </figure>
         <ul>
           <li>Coordinated the team and did the research behind the specifications: joint placement, degrees of freedom, motor selection and structural materials.</li>
@@ -212,6 +228,11 @@
         <p>A working pneumatic engine made from raw stock during an intensive machine shop course.</p>
         <figure class="photos">
           <img src="images/pneumatic-engine-1.jpg" alt="The finished pneumatic engine on a turntable: cylinder and piston on a machined upright, with the crank disc and flywheel below">
+          <img src="images/pneumatic-engine-drawing.jpg" alt="Exploded assembly drawing of the pneumatic engine with an 11-item bill of materials: base, main support, drive shaft, flywheel, piston, cylinder and fasteners">
+          <figcaption>The finished engine (left) and the George Brown College course drawing I machined it from (right).</figcaption>
+        </figure>
+        <figure class="model" data-stl="models/pneumatic-engine.stl" data-name="Pneumatic engine assembly">
+          <figcaption>My SolidWorks model of the engine. Drag to rotate.</figcaption>
         </figure>
         <ul>
           <li>Machined the parts on a manual lathe, mill and drill press, then assembled the engine and got it running.</li>
@@ -226,17 +247,18 @@
 
       <article class="entry" id="client-design">
         <header class="entry-head">
-          <h2>First-year client design projects</h2>
-          <p class="meta">APS111 and APS112</p>
+          <h2>Client design projects and teamwork</h2>
+          <p class="meta">APS111, APS112 and MIE243</p>
         </header>
-        <p>Two team redesign projects for the Bahen Centre at U&nbsp;of&nbsp;T, in Engineering Strategies and Practice I and II.</p>
+        <p>Two first-year team redesign projects for the Bahen Centre at U&nbsp;of&nbsp;T, in Engineering Strategies and Practice I and II, and the team assessment from my second-year design course, MIE243.</p>
         <figure class="photos">
           <img src="images/client-design-1.jpg" alt="Radar chart of peer and self ratings in APS111 for commitment, communication, capabilities, focus and standards">
           <img src="images/client-design-2.jpg" alt="Radar chart of peer and self ratings in APS112, with every peer rating at 4.4 or above">
-          <figcaption>Peer and self ratings from the team assessments in APS111 (left) and APS112 (right).</figcaption>
+          <img src="images/client-design-3.jpg" alt="Radar chart of peer and self ratings in MIE243 for performance, leadership, attitude, harmony, expression and reliability, with peer ratings from 4.0 to 5.0">
+          <figcaption>Peer and self ratings from the team assessments in APS111, APS112 and MIE243, left to right.</figcaption>
         </figure>
         <ul>
-          <li>Team coordinator on both: ran meetings, organized the task schedule and led design discussions.</li>
+          <li>Team coordinator on all three: ran meetings, organized the task schedule and led design discussions.</li>
           <li>Set up team charters and tracked timelines with Gantt charts.</li>
           <li>Used peer and self-assessments to improve how I worked. After feedback on the first project I planned better, and my contribution was stronger in the second.</li>
           <li>A teammate on the second project wrote that my work &ldquo;sets a good example for the rest of us&rdquo;.</li>
@@ -255,7 +277,7 @@
   <div class="wrap foot-top">
     <div>
       <h2>Runlang Tao</h2>
-      <p>Mechanical engineering student at the University of Toronto, looking for an 8-month internship from January to August 2027.</p>
+      <p>Mechanical engineering student at the University of Toronto, looking for an internship between January and early July 2027.</p>
     </div>
     <div>
       <span class="h">Pages</span>
