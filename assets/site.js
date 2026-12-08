@@ -26,14 +26,19 @@
 
   // ---------- Photos ----------
   function isPhoto(el) { return el && el.tagName === 'IMG' && el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('photos'); }
-  function countPhotos(fig) { fig.setAttribute('data-count', fig.querySelectorAll('img').length); }
+  function countPhotos(fig) { fig.setAttribute('data-n', fig.querySelectorAll('img').length); }
   document.addEventListener('load', function (e) {
     var img = e.target;
     if (!isPhoto(img)) return;
     var fig = img.parentNode, link = document.createElement('a');
     link.href = img.currentSrc || img.src; link.target = '_blank'; link.rel = 'noopener';
     link.setAttribute('aria-label', 'Open full-size photo: ' + (img.alt || ''));
-    fig.insertBefore(link, img); link.appendChild(img);
+    var cap = img.getAttribute("data-cap");
+    if (cap) {
+      var box = document.createElement("div"); box.className = "pic";
+      fig.insertBefore(box, img); box.appendChild(link); link.appendChild(img);
+      var p = document.createElement("p"); p.className = "pic-cap"; p.textContent = cap; box.appendChild(p);
+    } else { fig.insertBefore(link, img); link.appendChild(img); }
     img.classList.add('ok'); fig.classList.add('has-photo'); countPhotos(fig);
     if (watch) watch(img); // moving the photo into its link drops the scroll watcher, so add it back
   }, true);

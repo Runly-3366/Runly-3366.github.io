@@ -239,7 +239,7 @@ html.fx .rows a:hover { padding-left: .75rem; background: var(--wash); }
 .photos.has-photo { display: grid; }
 .photos img { display: none; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--wash); border: 1px solid var(--rule); transition: transform .6s var(--ease); }
 .photos img.ok { display: block; }
-.photos[data-count="1"] img { aspect-ratio: auto; max-height: 30rem; }
+.photos[data-n="1"] img { aspect-ratio: auto; max-height: 30rem; }
 .photos a { display: block; overflow: hidden; }
 html.fx .photos a:hover img { transform: scale(1.03); }
 .photos figcaption { grid-column: 1 / -1; font-size: .9rem; color: var(--muted); }
@@ -350,3 +350,27 @@ html.fx a:active, html.fx button:active { cursor: url("data:image/svg+xml,%3Csvg
 .shot { position: relative; }
 .badge3d { position: absolute; top: .5rem; right: .5rem; z-index: 2; font-size: .7rem; font-weight: 700; letter-spacing: .06em; color: #fff; background: var(--blue); padding: .15rem .45rem; }
 @media print { .model { display: none; } }
+
+/* ---- per-photo captions (img data-cap, wrapped by site.js) ---- */
+.photos .pic { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.pic-cap { margin: 0; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.photos.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photos.stack .pic-cap { margin-bottom: .4rem; }
+
+/* ---- page banners: own project photos behind the dark header ---- */
+.head-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .5; filter: saturate(.85); }
+.page-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,11,22,.92) 0%, rgba(7,11,22,.7) 50%, rgba(7,11,22,.35) 100%), linear-gradient(0deg, rgba(7,11,22,.6) 0%, rgba(7,11,22,0) 60%); }
+@media print { .head-photo, .page-head::before { display: none; } }
+
+/* ---- home hero: own photo (RSX rover at URC 2026) ---- */
+.hero-frame { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hero-frame .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; z-index: auto; object-fit: cover; object-position: 25% center; -webkit-mask-image: none; mask-image: none; }
+@media (min-width: 60rem) {
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-frame { z-index: 0; inset: auto; right: max(3rem, calc((100% - 66rem) / 2 + 3rem)); top: calc(var(--head-h) + 2.5rem); bottom: clamp(4rem, 9vw, 6rem); width: min(46%, 38rem); border: 1px solid rgba(255, 255, 255, .16); border-radius: 3px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+  .hero::before { background: radial-gradient(ellipse at 75% 45%, rgba(27, 58, 107, .35), rgba(7, 11, 22, 0) 60%); }
+  .hero .intro { padding-right: calc(min(46%, 38rem) + 2.5rem); }
+  .hero h1 { font-size: clamp(3.2rem, 6.2vw, 5.6rem); }
+  .credit { right: max(3rem, calc((100% - 66rem) / 2 + 3rem)); }
+}
+@media (max-width: 59.99rem) { .credit { display: none; } }
