@@ -377,7 +377,5 @@ html.fx a:active, html.fx button:active { cursor: url("data:image/svg+xml,%3Csvg
   .hero-school { width: 100%; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .16); }
 }
 @media print { .hero-school { filter: invert(1); } }
-.page-head .credit { right: max(1rem, calc((100% - 66rem) / 2)); bottom: .55rem; font-size: .7rem; color: rgba(174, 184, 203, .75); }
-.page-head .credit a { color: inherit; }
 .head-photo.logo-banner { opacity: .7; filter: none; object-position: 74% center; }
-.head-photo.a1-banner { object-position: 62% 15%; }
+.head-photo.lantern-banner { opacity: .85; filter: none; object-position: 72% 30%; }
